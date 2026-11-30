@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Resolve reviewed stable release channels and write checksum-pinned versions.lock."""
-import hashlib, json, os, re, subprocess, sys, urllib.parse, urllib.request
+import hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -43,11 +43,19 @@ def latest_release(repo, name=None):
     if not stable: raise RuntimeError(f"no stable version tag found for {repo}")
     return max(stable)[1]
 
-def digest(url):
-    h = hashlib.sha256()
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"ffmpeg-musl-forge-lock-updater"}), timeout=300) as r:
-        while chunk := r.read(1024 * 1024): h.update(chunk)
-    return h.hexdigest()
+def digest(url, attempts=4):
+    # Mirrors (SourceForge in particular) are flaky; retry transient network errors.
+    for attempt in range(1, attempts + 1):
+        h = hashlib.sha256()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"ffmpeg-musl-forge-lock-updater"}), timeout=120) as r:
+                while chunk := r.read(1024 * 1024): h.update(chunk)
+            return h.hexdigest()
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429: raise
+            if attempt == attempts: raise
+            print(f"download failed ({e}); retrying {url} [{attempt}/{attempts}]", file=sys.stderr)
+            time.sleep(10 * attempt)
 
 def version(tag):
     value = re.sub(r"^(release[-_/]|VER-|R_|v|n)", "", tag, flags=re.I)
@@ -92,9 +100,11 @@ def main():
     sources["x264"] = {"version": commit[:12], "revision": commit, "url": url, "sha256": digest(url), "update": "upstream-stable-branch"}
 
     # The foundations updater discovers LAME through SourceForge's stable
-    # release metadata. Preserve that selection while refreshing its hash.
+    # release metadata and already hashes the versioned tarball. Preserve that
+    # selection and its hash; only download when no hash is recorded yet.
     lame = old.get("sources", {}).get("lame", {"version":"3.100", "revision":"3.100", "url":"https://downloads.sourceforge.net/project/lame/lame/3.100/lame-3.100.tar.gz"})
-    lame["sha256"] = digest(lame["url"]); lame.setdefault("update", "manual-stable-release")
+    if not re.fullmatch(r"[0-9a-f]{64}", lame.get("sha256", "")): lame["sha256"] = digest(lame["url"])
+    lame.setdefault("update", "manual-stable-release")
     sources["lame"] = lame
 
     tools = old.get("tools", {})
