@@ -47,8 +47,20 @@ jobs:
 
           gh workflow run build.yml --ref "$branch"
 
-          gh pr create \
+          new_pr=$(gh pr create \
             --base main \
             --head "$branch" \
             --title "Update locked dependencies" \
-            --body "Automated dependency update. Review and test both architectures before merging."
+            --body "Automated dependency update. Review and test both architectures before merging.")
+          echo "Created $new_pr"
+
+          # Close older automated update PRs; the new one contains the latest lock file.
+          gh pr list --state open --base main --limit 100 \
+            --json number,headRefName \
+            --jq '.[] | select(.headRefName | startswith("automation/dependency-update-")) | "\(.number) \(.headRefName)"' |
+            while read -r number head; do
+              [[ "$head" == "$branch" ]] && continue
+              echo "Closing superseded PR #$number ($head)"
+              gh pr close "$number" --delete-branch \
+                --comment "Superseded by $new_pr, which contains a newer dependency lock."
+            done
