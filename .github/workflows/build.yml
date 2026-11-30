@@ -89,14 +89,19 @@ jobs:
           build_date=$(date -u +%d%b%y)
           if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
             tag="v${ffmpeg_version}-${build_date}"
+            name="$tag"
           elif [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
+            # The tag carries the commit so same-day pushes stay unique; the title stays clean.
             tag="v${ffmpeg_version}-${build_date}-${GITHUB_SHA::12}"
+            name="v${ffmpeg_version}-${build_date}"
           else
             tag="$GITHUB_REF_NAME"
+            name="$tag"
           fi
           echo "ffmpeg_version=$ffmpeg_version" >> "$GITHUB_OUTPUT"
           echo "build_date=$build_date" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
           if ! git ls-remote --exit-code origin "refs/tags/$tag" >/dev/null 2>&1; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -128,7 +133,7 @@ jobs:
             sha256sum ffmpeg-* ffprobe-* raw2bmx-* bmxtranswrap-* > SHA256SUMS
           )
           {
-            printf '%s\n\n' '# FFmpeg Musl Forge ${{ steps.metadata.outputs.tag }}'
+            printf '%s\n\n' '# FFmpeg Musl Forge ${{ steps.metadata.outputs.name }}'
             printf '%s\n\n' 'Static, CPU-only musl binaries for Linux amd64 and arm64, built from the pinned sources in this repository.'
             printf '%s\n' '## Build summary'
             printf '%s\n' ''
@@ -159,6 +164,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.metadata.outputs.tag }}
+          name: ${{ steps.metadata.outputs.name }}
           body_path: release/RELEASE_NOTES.md
           generate_release_notes: true
           files: |
