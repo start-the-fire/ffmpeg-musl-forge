@@ -1,24 +1,24 @@
 {
   "schema": 1,
-  "updated_at": "2026-11-23T13:02:25+00:00",
+  "updated_at": "2026-12-14T19:31:36+00:00",
   "alpine": {
-    "version": "3.24.4",
-    "digest": "sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+    "version": "3.25.0",
+    "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
   },
   "tools": {
     "rust_toolchain": {
-      "version": "1.100.0"
+      "version": "1.100.1"
     },
     "cargo_c": {
-      "version": "0.10.26"
+      "version": "0.10.28"
     },
     "cargo_c_x86_64": {
-      "url": "https://github.com/lu-zero/cargo-c/releases/download/v0.10.26/cargo-c-x86_64-unknown-linux-musl.tar.gz",
-      "sha256": "685fab5a2e1539c5075cea21c42469ee5a489d877dbdbf7adccf4bb631d77545"
+      "url": "https://github.com/lu-zero/cargo-c/releases/download/v0.10.28/cargo-c-x86_64-unknown-linux-musl.tar.gz",
+      "sha256": "debde8114216946e3f48cd8ec0c92e79734ec728baacd73e99d2889b56f18b3b"
     },
     "cargo_c_aarch64": {
-      "url": "https://github.com/lu-zero/cargo-c/releases/download/v0.10.26/cargo-c-aarch64-unknown-linux-musl.tar.gz",
-      "sha256": "68a45c967438240b64f2806639098c89df676c0152e855f5122cf5173204ce6c"
+      "url": "https://github.com/lu-zero/cargo-c/releases/download/v0.10.28/cargo-c-aarch64-unknown-linux-musl.tar.gz",
+      "sha256": "8a04c74e5e430a8d508142cdbe6174583b9f268f16904484484d75bbffcb01c0"
     },
     "meson": {
       "version": "1.12.1",
@@ -57,10 +57,10 @@
       "update": "stable-release"
     },
     "expat": {
-      "version": "2.10.0",
-      "revision": "R_2_10_0",
-      "url": "https://github.com/libexpat/libexpat/archive/refs/tags/R_2_10_0.tar.gz",
-      "sha256": "b3644a12f62d7762b62c444f69d169ba0234f13138d0240244bca64cbe35286f",
+      "version": "2.11.0",
+      "revision": "R_2_11_0",
+      "url": "https://github.com/libexpat/libexpat/archive/refs/tags/R_2_11_0.tar.gz",
+      "sha256": "4b85df712560046e50a272887c0d558ad0c58528dd49fd40cae3630993d4e813",
       "update": "stable-release"
     },
     "ffmpeg": {
@@ -106,10 +106,10 @@
       "update": "stable-release"
     },
     "lame": {
-      "version": "4.0",
-      "revision": "4.0",
-      "url": "https://downloads.sourceforge.net/project/lame/lame/4.0/lame-4.0.tar.gz",
-      "sha256": "3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb",
+      "version": "4.1",
+      "revision": "4.1",
+      "url": "https://downloads.sourceforge.net/project/lame/lame/4.1/lame-4.1.tar.gz",
+      "sha256": "9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11",
       "update": "stable-release"
     },
     "lcms2": {
