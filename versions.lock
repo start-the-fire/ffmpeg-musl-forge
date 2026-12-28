@@ -1,37 +1,37 @@
 {
   "schema": 1,
-  "updated_at": "2026-11-23T13:02:25+00:00",
+  "updated_at": "2026-12-28T11:45:32+00:00",
   "alpine": {
-    "version": "3.24.4",
-    "digest": "sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+    "version": "3.25.1",
+    "digest": "sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
   },
   "tools": {
     "rust_toolchain": {
-      "version": "1.100.0"
+      "version": "1.101.0"
     },
     "cargo_c": {
-      "version": "0.10.26"
+      "version": "0.10.28"
     },
     "cargo_c_x86_64": {
-      "url": "https://github.com/lu-zero/cargo-c/releases/download/v0.10.26/cargo-c-x86_64-unknown-linux-musl.tar.gz",
-      "sha256": "685fab5a2e1539c5075cea21c42469ee5a489d877dbdbf7adccf4bb631d77545"
+      "url": "https://github.com/lu-zero/cargo-c/releases/download/v0.10.28/cargo-c-x86_64-unknown-linux-musl.tar.gz",
+      "sha256": "debde8114216946e3f48cd8ec0c92e79734ec728baacd73e99d2889b56f18b3b"
     },
     "cargo_c_aarch64": {
-      "url": "https://github.com/lu-zero/cargo-c/releases/download/v0.10.26/cargo-c-aarch64-unknown-linux-musl.tar.gz",
-      "sha256": "68a45c967438240b64f2806639098c89df676c0152e855f5122cf5173204ce6c"
+      "url": "https://github.com/lu-zero/cargo-c/releases/download/v0.10.28/cargo-c-aarch64-unknown-linux-musl.tar.gz",
+      "sha256": "8a04c74e5e430a8d508142cdbe6174583b9f268f16904484484d75bbffcb01c0"
     },
     "meson": {
-      "version": "1.12.1",
-      "url": "https://files.pythonhosted.org/packages/57/99/36cd25f9598eef70db97577440a70a360af505f6f01c2338a18d1556079c/meson-1.12.1-py3-none-any.whl",
-      "sha256": "930bc7542cbd9f57009e182fd014eba48cf1a0180a7b9006d2d32d8f168d8b02"
+      "version": "1.13.1",
+      "url": "https://files.pythonhosted.org/packages/03/61/c3c6dffe016ccdbb39811912124207cbc184720c37db79fc16536c738038/meson-1.13.1-py3-none-any.whl",
+      "sha256": "a00d772ab99f1388b360f9641563927261b27856f61d0f34e3efee791967acf7"
     },
     "rustup_x86_64": {
       "url": "https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-musl/rustup-init",
-      "sha256": "1552169aba2836777136ccff7a381e95c17233b5d8250cd5e10ae3cb971bfcfc"
+      "sha256": "a397e77f0ad7c5238e11a33ac1b3dfe93afe226fe58eea5193b137046c9e1fce"
     },
     "rustup_aarch64": {
       "url": "https://static.rust-lang.org/rustup/dist/aarch64-unknown-linux-musl/rustup-init",
-      "sha256": "956deacdc27ab82ae7ac821d5d3e9e95e4795d476d17efe99743bb8531ca1031"
+      "sha256": "d1a89ace81f633bc00a712e34a95fb4131609ac7f1f1719657742709b18116c7"
     }
   },
   "sources": {
@@ -50,17 +50,17 @@
       "update": "stable-release"
     },
     "dav1d": {
-      "version": "1.5.5",
-      "revision": "1.5.5",
-      "url": "https://github.com/videolan/dav1d/archive/refs/tags/1.5.5.tar.gz",
-      "sha256": "76ad07ab121d68407b64a6f50f540c90ca0b066d178bdc9adbea14acf4ce25a9",
+      "version": "1.6.0",
+      "revision": "1.6.0",
+      "url": "https://github.com/videolan/dav1d/archive/refs/tags/1.6.0.tar.gz",
+      "sha256": "e3793e721f13318e5793f6c6d38dd4584a53870b24a39af76f1ad2cb2c6d294a",
       "update": "stable-release"
     },
     "expat": {
-      "version": "2.10.0",
-      "revision": "R_2_10_0",
-      "url": "https://github.com/libexpat/libexpat/archive/refs/tags/R_2_10_0.tar.gz",
-      "sha256": "b3644a12f62d7762b62c444f69d169ba0234f13138d0240244bca64cbe35286f",
+      "version": "2.11.0",
+      "revision": "R_2_11_0",
+      "url": "https://github.com/libexpat/libexpat/archive/refs/tags/R_2_11_0.tar.gz",
+      "sha256": "4b85df712560046e50a272887c0d558ad0c58528dd49fd40cae3630993d4e813",
       "update": "stable-release"
     },
     "ffmpeg": {
@@ -71,10 +71,10 @@
       "update": "stable-release"
     },
     "fontconfig": {
-      "version": "2.18.4",
-      "revision": "2.18.4",
-      "url": "https://github.com/fontconfig/fontconfig/archive/refs/tags/2.18.4.tar.gz",
-      "sha256": "cecf4125622ed674d5630b6deaeff43e3695afe197bdcc560363a1820d858112",
+      "version": "2.19.0",
+      "revision": "2.19.0",
+      "url": "https://github.com/fontconfig/fontconfig/archive/refs/tags/2.19.0.tar.gz",
+      "sha256": "9fe4b6893c600cae1e2e27feea8afd14a273f68f1a50c17db376a9314aeb2369",
       "update": "stable-release"
     },
     "freetype": {
@@ -106,10 +106,10 @@
       "update": "stable-release"
     },
     "lame": {
-      "version": "4.0",
-      "revision": "4.0",
-      "url": "https://downloads.sourceforge.net/project/lame/lame/4.0/lame-4.0.tar.gz",
-      "sha256": "3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb",
+      "version": "4.1",
+      "revision": "4.1",
+      "url": "https://downloads.sourceforge.net/project/lame/lame/4.1/lame-4.1.tar.gz",
+      "sha256": "9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11",
       "update": "stable-release"
     },
     "lcms2": {
